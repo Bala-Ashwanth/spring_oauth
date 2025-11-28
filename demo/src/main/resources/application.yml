@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: Demo Application
+  config:
+    import: application_prod.yml
+  profiles:
+    active: prod
+  security:
+#    user:
+#      name: random_user
+#      password: 12345
+    oauth2:
+      resourceserver:
+        jwt:
+#          jwk-set-uri: http://localhost:8180/realms/eazybankdev/protocol/openid-connect/certs
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
+  datasource:
+    url: jdbc:mysql://localhost:3306/eazybank
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    properties:
+      hibernate:
+        format-sql: true
+    show-sql: true
+
+logging:
+  level:
+    org.springframework.security: TRACE
+  pattern:
+    console: ${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}
+
+server:
+  servlet:
+    session:
+      timeout: 2m
+
+
+

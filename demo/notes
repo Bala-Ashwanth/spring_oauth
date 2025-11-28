@@ -1,0 +1,9 @@
+with spring security with default credentials
+with spring security with static credentials from yaml
+with spring security with configure users using in memory
+creating custom userdetailsService (not mamager)
+password encoder encode, encrypt and hashing
+ExceptionTranslationFilter, creating custom authentication provider
+exception handling for 401 and 403
+sessions, max sessions, prevent login on max session,
+session fixation, session jyjacking

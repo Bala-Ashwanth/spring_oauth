@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: Demo Application
+  config:
+    activate:
+      on-profile: prod
+#  security:
+#    user:
+#      name: random_user
+#      password: 12345
+  datasource:
+    url: jdbc:mysql://localhost:3306/eazybank
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#  jpa:
+#    properties:
+#      hibernate:
+#        format-sql: true
+#    show-sql: true
+
+logging:
+  level:
+    org.springframework.security: ERROR
+  pattern:
+    console: ${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}
+
+server:
+  servlet:
+    session:
+      timeout: 120
+
+
+
